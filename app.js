@@ -1,3 +1,4 @@
+const ops = window.ExploraOps;
 const state = {
   places: [],
   routes: [],
@@ -81,7 +82,7 @@ function renderPlaces() {
         <h3>${place.name}</h3>
         <p>${place.summary}</p>
         <div class="place-footer">
-          <span class="status">${place.status}</span>
+          <span class="op-status op-${ops.access(place.id).status}">${ops.access(place.id).label}</span>
           <button class="detail-button" type="button" data-place="${place.id}">Ver ficha →</button>
         </div>
       </div>
@@ -93,7 +94,7 @@ function renderRoutes() {
   document.querySelector("#route-list").innerHTML = state.routes.map((route, index) => `
     <article class="route-card">
       <span class="route-number">${String(index + 1).padStart(2, "0")}</span>
-      <div><h3>${route.name}</h3><p>${route.summary}</p></div>
+      <div><h3>${route.name}</h3><p>${route.summary}</p><p class="op-warn">Recorrido referencial: acceso y trazado no verificados. No usar como instrucción de navegación.</p></div>
       <div class="route-stats">
         <span><strong>${route.duration}</strong>Duración</span>
         <span><strong>${route.distance}</strong>Distancia</span>
@@ -114,20 +115,22 @@ function openPlace(id) {
     <div class="dialog-body">
       <p class="dialog-intro">${place.description}</p>
       <div class="dialog-facts">
-        <div><small>Estado</small><strong>${place.status}</strong></div>
+        <div><small>Estado de acceso</small><strong>${ops.access(place.id).label}</strong></div>
         <div><small>Duración sugerida</small><strong>${place.duration}</strong></div>
         <div><small>Dificultad</small><strong>${place.difficulty}</strong></div>
         <div><small>Temporada</small><strong>${place.season}</strong></div>
         <div><small>Accesibilidad</small><strong>${place.accessibility}</strong></div>
         <div><small>Conectividad</small><strong>${place.connectivity}</strong></div>
       </div>
-      <h3>Antes de ir</h3>
+      <div id="dialog-access-report"></div><h3>Antes de ir</h3>
       <ul>${place.before.map((item) => `<li>${item}</li>`).join("")}</ul>
       <h3>Visita responsable</h3>
       <ul>${place.responsible.map((item) => `<li>${item}</li>`).join("")}</ul>
       <p class="pilot-note"><strong>Contenido piloto:</strong> esta ficha es referencial y debe validarse con fuentes oficiales y responsables del lugar antes de su publicación definitiva.</p>
     </div>
   `;
+  ops.renderAccess(document.querySelector("#dialog-access-report"),place.id,place.name);
+  dialog.dataset.placeId=place.id;
   dialog.showModal();
   document.body.classList.add("dialog-open");
 }
@@ -177,14 +180,16 @@ nav?.addEventListener("click", () => { nav.classList.remove("open"); menuButton.
 document.querySelector("#planner").addEventListener("submit", (event) => {
   event.preventDefault();
   const data = new FormData(event.currentTarget);
-  const interest = data.get("interest");
-  const duration = data.get("duration");
-  const candidates = state.places.filter((place) => place.categories.includes(interest));
-  const preferred = candidates.find((place) => duration === "medio-dia" ? place.duration.includes("hora") : true) || candidates[0];
+  const candidates = window.ExploraCore.eligiblePlaces(state.places,ops.snapshot,{
+    online:ops.online,interest:data.get("interest"),duration:data.get("duration"),group:data.get("group")
+  });
+  const preferred = candidates[0];
   const result = document.querySelector("#planner-result");
-  result.innerHTML = preferred
-    ? `<strong>Orientación inicial:</strong> considera ${preferred.name}. ${preferred.summary} Revisa su ficha y confirma las condiciones antes de viajar.`
-    : "Aún no contamos con una recomendación para esa combinación.";
+  result.replaceChildren();
+  const message=document.createElement("p");
+  message.textContent=preferred ? `Opción con acceso confirmado en la revisión: ${preferred.name}. ${preferred.summary} Confirma horarios, operación y las alertas antes de viajar.` : "No hay una experiencia con acceso confirmado para esta combinación. No recomendaremos un lugar cerrado, restringido o sin verificación. Consulta las fuentes antes de decidir.";
+  result.append(message);
+  const a=document.createElement('a');a.href=preferred?'servicios.html':'condiciones.html';a.textContent=preferred?'Consultar servicios y disponibilidad →':'Revisar accesos y medidas →';result.append(a);
   result.hidden = false;
 });
 
@@ -215,4 +220,12 @@ installButton?.addEventListener("click", async () => {
 
 if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("service-worker.js"));
 
+ops.onChange(()=>{
+  if(state.places.length)renderPlaces();
+  const dialog=document.querySelector("#place-dialog");
+  const report=document.querySelector("#dialog-access-report");
+  if(dialog?.open&&report&&dialog.dataset.placeId)ops.renderAccess(report,dialog.dataset.placeId,dialog.dataset.placeId);
+  const result=document.querySelector("#planner-result");
+  if(result&&!result.hidden)result.hidden=true; // never retain a stale recommendation
+});
 loadData();

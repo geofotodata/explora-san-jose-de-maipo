@@ -1,0 +1,18 @@
+name = "explora-maipo-ops-lab"
+main = "worker/index.mjs"
+compatibility_date = "2026-12-01"
+workers_dev = false
+
+[vars]
+ACCESS_TEAM_DOMAIN = "REEMPLAZAR.cloudflareaccess.com"
+ACCESS_AUD = "REEMPLAZAR"
+PUBLIC_ORIGIN = "https://geofotodata.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "explora-maipo-ops-lab"
+database_id = "REEMPLAZAR"
+
+[triggers]
+# 18:00 y 09:00 en UTC-3; revisar horario de verano/invierno de Chile al activar.
+crons = ["0 12,21 * * *"]

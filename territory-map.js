@@ -4,10 +4,11 @@
   const byId = id => document.getElementById(id);
   const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('es');
   const osmAttribution = '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
-  let map, points, boundary, protectedAreas, selectedId, popup;
+  let map, points, boundary, protectedAreas, zoit, selectedId, popup;
+  const ops=window.ExploraOps;
   let ready = false;
   const markers = new Map();
-  const controls = ['map-basemap', 'map-fit-places', 'map-fit-boundary', 'layer-localities', 'layer-boundary', 'layer-snaspe', 'layer-sanctuaries'];
+  const controls = ['map-basemap', 'map-fit-places', 'map-fit-boundary', 'layer-localities', 'layer-boundary', 'layer-zoit', 'layer-snaspe', 'layer-sanctuaries'];
   controls.forEach(id => { byId(id).disabled = true; });
 
   function notice(message) {
@@ -27,6 +28,14 @@
     const node = document.createElement('p'); node.textContent = text; return node;
   }
 
+  const operationalTarget=p=>p.id==='21'?'monumento-natural-el-morado':p.id==='23'?'termas-valle-de-colina':normalize(p.name).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  function updateOperationalPins(){
+    markers.forEach(({button,feature})=>{
+      const p=feature.properties, status=ops.access(operationalTarget(p));
+      button.dataset.access=status.verified?status.status:'unknown';
+      button.setAttribute('aria-label', p.number+'. '+p.name+' · '+status.label);
+    });
+  }
   function localityContent(feature) {
     const p = feature.properties;
     const content = document.createElement('div');
@@ -36,7 +45,12 @@
     const sourceLine = paragraph('Coordenadas: ');
     sourceLine.append(safeLink(p.source_url, p.source)); content.append(sourceLine);
     if (p.provider === 'bcn') content.append(paragraph('Cartografía BCN referencial; posición aproximada.'));
-    content.append(paragraph('Acceso: por confirmar. Esta ubicación no acredita apertura para visitas.'));
+    const slugTarget = normalize(p.name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    const target=operationalTarget(p);
+    const report=document.createElement('div'); report.setAttribute('data-map-operational',target);
+    const a=ops.access(target); report.append(paragraph('Acceso del recinto o lugar específico: '+a.label));
+    if(a.record){report.append(paragraph(a.record.scope),paragraph(a.record.impact),paragraph('Comprobado: '+ops.date(a.record.checked_at)),safeLink(a.record.source.url,a.record.source.name));}
+    report.append(paragraph('La posición del marcador no representa el trazado del cierre, la barrera ni un acceso autorizado.'));content.append(report);
     const slug = normalize(p.name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     const detailLink = document.createElement('a');
     detailLink.href = `localidades/${slug}.html`;
@@ -142,7 +156,7 @@
 
   async function initialize() {
     try {
-      [points, boundary, protectedAreas] = await Promise.all(['localities','boundary','protected'].map(fetchGeoJSON));
+      [points, boundary, protectedAreas,zoit] = await Promise.all(['localities','boundary','protected','zoit'].map(fetchGeoJSON));
       points.features.sort((a,b) => a.properties.number-b.properties.number);
       renderList();
       byId('locality-search').addEventListener('input', renderList);
@@ -159,7 +173,7 @@
       map.addControl(new maplibregl.NavigationControl({showCompass:false}), 'top-right');
       map.addControl(new maplibregl.FullscreenControl({container:byId('territory-workspace')}), 'top-right');
       map.addControl(new maplibregl.ScaleControl({unit:'metric',maxWidth:100}), 'bottom-left');
-      map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:'Límite: BCN · AP: MMA RM 2023/24'}), 'bottom-right');
+      map.addControl(new maplibregl.AttributionControl({compact:true,customAttribution:'Límite: BCN · AP: MMA RM 2023/24 · ZOIT: Subsecretaría de Turismo 2026'}), 'bottom-right');
       map.scrollZoom.disable();
       map.on('error', event => {
         console.warn('Mapa territorial:', event.error?.message || event);
@@ -168,6 +182,8 @@
       map.once('load', () => {
         map.addSource('boundary',{type:'geojson',data:boundary});
         map.addSource('protected',{type:'geojson',data:protectedAreas});
+        map.addSource('zoit',{type:'geojson',data:zoit});
+        map.addLayer({id:'zoit-line',type:'line',source:'zoit',paint:{'line-color':'#1479a0','line-width':2.6,'line-dasharray':[2,2]}});
         map.addLayer({id:'boundary-fill',type:'fill',source:'boundary',paint:{'fill-color':'#78529b','fill-opacity':0.035}});
         for (const [id,group,color] of [['snaspe','snaspe','#007c65'],['sanctuaries','santuario','#ad7028']]) {
           const filter = ['==',['get','group'],group];
@@ -190,7 +206,8 @@
           markers.set(p.id,{marker,button,label,feature});
         }
         ready=true; controls.forEach(id => {byId(id).disabled=false;});
-        notice(''); fitBox(points.bbox); updateMarkers();
+        notice(''); fitBox(points.bbox); updateMarkers(); updateOperationalPins();
+        ops.onChange(()=>{updateOperationalPins();const featured=points.features.find(i=>String(i.properties.id)===String(selectedId));if(featured){byId('map-detail').replaceChildren(localityContent(featured));if(popup)popup.setDOMContent(localityContent(featured));}});
         const requested = new URLSearchParams(location.search).get('localidad');
         const feature = points.features.find(item => item.properties.id === requested);
         if (feature) selectLocality(feature);
@@ -201,7 +218,7 @@
       byId('map-fit-places').addEventListener('click',() => { if(popup) popup.remove(); fitBox(points.bbox); });
       byId('map-fit-boundary').addEventListener('click',() => { if(popup) popup.remove(); fitBox(boundary.bbox); });
       byId('layer-localities').addEventListener('change',updateMarkers);
-      for (const [id,layers] of [['boundary',['boundary-fill','boundary-halo','boundary-line']],['snaspe',['snaspe-fill','snaspe-line']],['sanctuaries',['sanctuaries-fill','sanctuaries-line']]]) {
+      for (const [id,layers] of [['boundary',['boundary-fill','boundary-halo','boundary-line']],['zoit',['zoit-line']],['snaspe',['snaspe-fill','snaspe-line']],['sanctuaries',['sanctuaries-fill','sanctuaries-line']]]) {
         byId(`layer-${id}`).addEventListener('change',event => layers.forEach(layer => map.setLayoutProperty(layer,'visibility',event.target.checked?'visible':'none')));
       }
     } catch (error) {

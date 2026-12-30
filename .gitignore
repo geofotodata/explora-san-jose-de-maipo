@@ -12,3 +12,11 @@ coverage/
 __pycache__/
 *.pyc
 data/raw/
+
+# Private deployment configuration and generated secret files
+wrangler.explora.toml
+.dev.vars
+.dev.vars.*
+.env
+.env.*
+.wrangler/

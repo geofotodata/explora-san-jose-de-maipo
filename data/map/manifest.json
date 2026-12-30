@@ -51,6 +51,21 @@
         -33.0514335
       ],
       "bytes": 242575
+    },
+    "zoit": {
+      "features": 1,
+      "bbox": [
+        -70.496246,
+        -33.952736,
+        -69.770682,
+        -33.170923
+      ],
+      "bytes": 153321,
+      "source_url": "https://www.subturismo.gob.cl/desarrollo-de-destinos-y-gestion-territorial/zonas-de-interes-turistico/zoit-declaradas/",
+      "retrieved_at": "2026-12-30",
+      "source_crs": "EPSG:32719",
+      "display_data_crs": "EPSG:4326",
+      "note": "Copia de cobertura consolidada derivada del KMZ oficial vigente a consulta; no inferir estado de acceso."
     }
   },
   "rejected": [],

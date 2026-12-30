@@ -218,6 +218,7 @@
               <div class="territory-layers"><h3>Coberturas</h3>
                 <label><input type="checkbox" id="layer-localities" checked><span class="map-key key-locality"></span>Localidades y sectores</label>
                 <label><input type="checkbox" id="layer-boundary" checked><span class="map-key key-boundary"></span>Límite comunal · BCN</label>
+                <label><input type="checkbox" id="layer-zoit" checked><span class="map-key key-zoit"></span>ZOIT San José de Maipo · 2026</label>
                 <label><input type="checkbox" id="layer-snaspe" checked><span class="map-key key-snaspe"></span>SNASPE · MMA 2023</label>
                 <label><input type="checkbox" id="layer-sanctuaries" checked><span class="map-key key-sanctuary"></span>Santuarios · MMA 2024</label>
               </div>
@@ -225,14 +226,14 @@
             <div class="map-stage">
               <div id="territory-map" role="region" aria-label="Mapa interactivo de localidades, límite comunal y áreas protegidas de San José de Maipo"></div>
               <p id="map-load-status" class="map-load-status" role="status">Preparando cartografía…</p>
-              <div class="map-caption">Los números corresponden al listado · Acércate para ver los nombres</div>
+              <div class="map-caption">Los números corresponden al listado · Acércate para ver los nombres · Contornos: rojo, cerrado; verde, habilitado; ámbar discontinuo, restringido. Sin contorno de estado: sin verificación. Se refieren al recinto, no a tramos viales.</div>
             </div>
           </div>
           <div class="map-detail" id="map-detail" aria-live="polite"><strong>Empieza por una localidad.</strong> Elige un punto del mapa o un nombre del listado para ver su fuente y ubicación.</div>
           <details id="map-sources" class="territory-sources"><summary>Fuentes, fechas y cómo leer este mapa</summary>
             <p>Límite comunal y topónimos: <a href="https://www.bcn.cl/siit/mapas_vectoriales" target="_blank" rel="noopener">Biblioteca del Congreso Nacional</a>, cartografía referencial con ediciones 2014–2018. Nombres contrastados con el <a href="https://sanjosedemaipo.cl/comuna/datos-comunales/" target="_blank" rel="noopener">listado municipal</a>. La fuente de coordenadas se indica en cada ficha.</p>
             <p>Áreas protegidas: <a href="https://biodiversidadrm.mma.gob.cl/wp-content/uploads/2024/01/AP_descarga_kmz.zip">MMA · Biodiversidad RM</a>, capas SNASPE 2023 y Santuarios de la Naturaleza 2024. Se muestran los polígonos completos con más de 1 ha de intersección con la comuna; algunos pueden extenderse fuera de ella. Sus figuras de protección corresponden a esas ediciones.</p>
-            <p>Los puntos representan ubicaciones de referencia, no límites de localidades. Los hitos turísticos del listado municipal tienen un símbolo cuadrado. La protección de un área no confirma acceso público ni apertura: consulta las <a href="#condiciones">condiciones de visita</a>.</p>
+            <p>ZOIT: <a href="https://www.subturismo.gob.cl/desarrollo-de-destinos-y-gestion-territorial/zonas-de-interes-turistico/zoit-declaradas/">Subsecretaría de Turismo</a>, polígono publicado consultado el 30/12/2026. No representa cierres ni permisos de acceso. <a href="data/map/zoit.geojson" download>Descargar ZOIT</a>.</p><p>Los puntos representan ubicaciones de referencia, no límites de localidades. Los hitos turísticos del listado municipal tienen un símbolo cuadrado. La protección de un área no confirma acceso público ni apertura: consulta las <a href="#condiciones">condiciones de visita</a>.</p>
             <p>GeoJSON en WGS84 (longitud, latitud); mapa web en Web Mercator. <a href="data/map/manifest.json" target="_blank">Ver procedencia y controles de datos</a> · <a href="data/map/localities.geojson" download>Descargar localidades</a> · <a href="data/map/boundary.geojson" download>Descargar límite</a> · <a href="data/map/protected.geojson" download>Descargar áreas protegidas</a>.</p>
           </details>
         </div>

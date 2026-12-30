@@ -145,3 +145,13 @@ git push -u origin nombre-de-la-tarea
 ```
 
 Después crea un Pull Request en GitHub para integrar esa rama a `main`. No subas archivos con contraseñas, claves API ni configuraciones personales: `.gitignore` ya descarta los archivos locales más habituales.
+
+## Versión de trabajo: información operativa y servicios
+
+La rama de laboratorio integra un único conjunto de reportes fechados para portada, condiciones, fichas, planificador, directorio y mapa. La categoría de alerta (SENAPRED) es independiente del estado de acceso. Una revisión vencida o una fuente inaccesible nunca se presenta como confirmación de apertura. Las referencias iniciales de servicios se vinculan con fuentes públicas; debe ampliarse con el catastro regional y cotejo municipal, sin copiar datos personales ni inferir disponibilidad.
+
+La cobertura de la ZOIT San José de Maipo corresponde al polígono publicado por la Subsecretaría de Turismo consultado el 30/12/2026. El archivo GeoJSON se obtuvo de la copia de intercambio validada (WGS84 / UTM 19S) mediante transformación a WGS84 (longitud, latitud). No se simplificaron los vértices; no implica estado de apertura ni reemplaza actos oficiales. Se conserva el mapa original de localidades y áreas protegidas.
+
+El administrador y el monitor de fuentes están **preparados para un Worker y D1 dedicados**, sin modificar la publicación vigente. Ver [worker/README.md](worker/README.md) para configurar, validar permisos y aprobar publicaciones. No es un canal oficial de emergencia.
+
+Pruebas adicionales: Node 24, `node --test scripts/test_operations.cjs worker/test-worker.mjs`. Para probar navegador, instalar Playwright 1.62.1 y Chromium; levantar `python -m http.server 8777` y ejecutar `node scripts/test_browser.cjs`. Las pruebas de navegador fijan la hora del cotejo para verificar el caso reproducible; la vista en producción usa la hora real.

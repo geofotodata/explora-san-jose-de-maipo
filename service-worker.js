@@ -1,9 +1,15 @@
-const CACHE_NAME = "explora-maipo-v6-marker-position";
+const CACHE_NAME = "explora-maipo-v7-operational-review";
 const APP_SHELL = [
   "./",
   "index.html",
   "explora.html",
   "planifica.html",
+  "servicios.html",
+  "operations-core.js",
+  "operations-config.js",
+  "operations.js",
+  "operations.css",
+  "services.js",
   "condiciones.html",
   "mapa.html",
   "naturaleza.html",
@@ -29,6 +35,7 @@ const APP_SHELL = [
   "data/map/localities.geojson",
   "data/map/boundary.geojson",
   "data/map/protected.geojson",
+  "data/map/zoit.geojson",
   "data/map/manifest.json"
 ];
 
@@ -49,6 +56,8 @@ self.addEventListener("fetch", (event) => {
   // External map tiles use the browser's normal HTTP cache, never a PWA cache.
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  // Operational records are never served from the service worker cache.
+  if (url.pathname.endsWith("/data/operations.json") || url.pathname.endsWith("/api/public")) return;
   const shellUrls = APP_SHELL.map((path) => new URL(path, self.registration.scope).href);
   if (!shellUrls.includes(url.href) && event.request.mode !== "navigate") return;
   event.respondWith(
