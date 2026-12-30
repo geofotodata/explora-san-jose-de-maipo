@@ -1,4 +1,4 @@
-const CACHE_NAME = "explora-maipo-v7-operational-review";
+const CACHE_NAME = "explora-maipo-v8-overview-visual";
 const APP_SHELL = [
   "./",
   "index.html",
