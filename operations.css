@@ -24,10 +24,40 @@
 .locality-pin[data-access="restricted"] {outline:3px dashed #a47400;outline-offset:2px}
 .locality-pin[data-access="open"] {outline:3px solid #28714d;outline-offset:2px}
 
-[data-op-overview] {display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin:1rem 0}
-[data-op-overview] .op-meta,[data-op-overview] .op-warn {flex:1 0 100%;margin:.2rem 0}
-[data-op-overview] .op-status {text-decoration:none;padding:.5rem .65rem}
-[data-op-overview] .op-status:hover {text-decoration:underline}
-.op-alerts-block {padding-bottom:1rem}
+/* The first thing a visitor should check: a highly legible, responsive overview. */
+.page-home .op-alerts-block {
+  margin-block:clamp(1rem,2.7vw,2rem);
+  padding:clamp(1.1rem,3vw,2rem);
+  border:1px solid #d5dcd2;
+  border-top:5px solid var(--rust,#98451f);
+  background:#fffdf7;
+}
+.page-home .op-alerts-block>.eyebrow {font-size:.82rem;margin:0 0 .45rem;letter-spacing:.13em}
+.page-home .op-alerts-block h2 {font-size:clamp(2.15rem,4.2vw,3.3rem);line-height:1.08;margin:0 0 .8rem}
+[data-op-overview] {display:flex;gap:.75rem;flex-wrap:wrap;align-items:stretch;margin:1rem 0 1.25rem}
+[data-op-overview] .op-meta,[data-op-overview] .op-warn {flex:1 0 100%;margin:.15rem 0;font-size:1rem}
+[data-op-overview] .op-status {
+  flex:1 1 15rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:.75rem;min-width:0;min-height:5rem;margin:0;
+  padding:.85rem 1rem;line-height:1.4;font-size:1.06rem;font-weight:750;
+  border:1px solid #c8d2ca;border-left-width:6px;border-radius:5px;
+  text-decoration:none;overflow-wrap:anywhere;
+}
+[data-op-overview] .op-status::after {content:'→';font-size:1.3rem;font-weight:500;flex-shrink:0}
+[data-op-overview] .op-status:hover {text-decoration:underline;box-shadow:0 2px 8px #172e231c}
+[data-op-overview] .op-level-amarilla {background:#fff2c9;color:#513800;border-color:#d3aa3b}
+[data-op-overview] .op-level-roja,[data-op-overview] .op-closed {background:#fde9e8;color:#801d25;border-color:#c77c7c}
+[data-op-overview] .op-restricted {border-color:#c18f22}
+[data-op-overview] .op-level-preventiva {border-color:#3f7255}
+[data-op-overview] .op-level-informativa {border-color:#52728c}
+.page-home .op-alerts-block .op-warn {padding:.45rem .75rem;background:#f4efe2}
+.page-home .op-alerts-block .op-actions {gap:.85rem 1.15rem}
+.page-home .op-alerts-block .op-actions .button-primary {min-height:52px;font-size:1rem}
+.page-home .op-alerts-block .op-actions>a:not(.button) {font-weight:600}
+@media(max-width:600px){
+  [data-op-overview] .op-status{flex:1 0 100%;font-size:1rem;min-height:4.2rem;padding:.75rem .85rem}
+  .page-home .op-alerts-block .op-actions .button-primary{width:100%}
+}
 /* Keep the keyboard skip link hidden until focused even in scrolled view. */
 .skip-link:not(:focus) {clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
