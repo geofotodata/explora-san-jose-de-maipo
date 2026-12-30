@@ -1,0 +1,10 @@
+[
+  {"id":"senapred","name":"SENAPRED","role":"Alertas oficiales y alcance territorial; no inferir cierres","url":"https://www.senapred.cl/alertas/"},
+  {"id":"vialidad","name":"Dirección de Vialidad MOP","role":"Restricciones, habilitación y trabajos viales","url":"https://vialidad.mop.gob.cl/"},
+  {"id":"sernageomin","name":"SERNAGEOMIN","role":"Antecedentes técnicos de amenaza geológica; no equivale a cierre","url":"https://www.sernageomin.cl/"},
+  {"id":"delegacion","name":"Delegación Presidencial Provincial de Cordillera","role":"Medidas de acceso y coordinación provincial","url":"https://dppcordillera.dpp.gob.cl/"},
+  {"id":"municipio","name":"Municipalidad de San José de Maipo","role":"Medidas y avisos locales; turismo municipal","url":"https://www.sanjosedemaipo.cl/"},
+  {"id":"morado","name":"CONAF · Monumento Natural El Morado","role":"Estado de atención del recinto","url":"https://www.conaf.cl/parque_nacionales/monumento-natural-el-morado/"},
+  {"id":"el-yeso","name":"Asociación Parque Cordillera · El Yeso","role":"Condiciones del parque; cotejar con Vialidad para la ruta","url":"https://asociacionparquecordillera.cl/red-de-parques/parque-natural-embalse-el-yeso/"},
+  {"id":"dmc","name":"Dirección Meteorológica de Chile","role":"Pronóstico y avisos meteorológicos","url":"https://www.meteochile.gob.cl/"}
+]

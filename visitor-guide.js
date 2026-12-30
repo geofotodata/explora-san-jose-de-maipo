@@ -1,35 +1,41 @@
-// Preview: unknown until a dated operational report is supplied by the responsible source.
-const sectors = [
-  {name: 'San José de Maipo y localidades', valley: 'VALLE DEL MAIPO', description: 'Patrimonio, plazas y vida de pueblo. Explora el centro histórico, El Melocotón y San Alfonso.', source: 'Municipalidad', url: 'https://sanjosedemaipo.cl/turismo/'},
-  {name: 'Embalse El Yeso', valley: 'VALLE DEL YESO', description: 'Paisaje de agua y alta montaña. Confirma la regulación vehicular y el estado del camino antes de subir.', source: 'Delegación de Cordillera', url: 'https://dppcordillera.dpp.gob.cl/'},
-  {name: 'Monumento Natural El Morado', valley: 'VALLE DEL VOLCÁN', description: 'Paisaje glaciar y senderismo de montaña. Consulta condiciones de ingreso y reserva con CONAF.', source: 'CONAF · El Morado', url: 'https://www.conaf.cl/parque_nacionales/monumento-natural-el-morado/'},
-  {name: 'Valle del Colorado', valley: 'VALLE DEL COLORADO', description: 'Paisajes cordilleranos y tradición arriera. Verifica el acceso específico de cada sendero con su administrador.', source: 'Municipalidad', url: 'https://sanjosedemaipo.cl/turismo/'}
-].map(sector => ({...sector, status: 'unknown'}));
-
-function renderConditions(filter = 'all') {
-  const list = document.querySelector('#conditions-list');
-  const visible = sectors.filter(sector => filter === 'all' || sector.status === filter);
-  list.replaceChildren();
-  if (!visible.length) {
-    const message = document.createElement('p');
-    message.className = 'conditions-empty';
-    message.textContent = 'No hay sectores con este estado confirmado. Revisa “Por confirmar” y consulta la fuente responsable.';
-    list.append(message);
+/* Single dated operational source; no wholesale locality-level inference. */
+(function(){
+  'use strict';
+  const Ops=window.ExploraOps;
+  const fallback=[
+    ['san-jose-de-maipo','San José de Maipo (localidad)'],
+    ['el-melocoton','El Melocotón (localidad)'],
+    ['san-alfonso','San Alfonso (localidad)'],
+    ['mirador-de-condores','Mirador de Cóndores'],
+    ['embalse-el-yeso','Parque El Yeso – Laguna Negra'],
+    ['banos-morales','Baños Morales (localidad)'],
+    ['monumento-natural-el-morado','Monumento Natural El Morado'],
+    ['termas-valle-de-colina','Termas Valle de Colina'],
+    ['el-volcan','El Volcán (localidad)'],
+    ['valle-del-colorado','Valle del Colorado (sector territorial)']
+  ];
+  let filter='all';
+  function render(){
+    const list=document.querySelector('#conditions-list');if(!list)return;
+    const checked=document.querySelector('#condition-verification');
+    if(checked)checked.textContent=Ops.snapshot?'Última publicación: '+Ops.date(Ops.snapshot.published_at)+(Ops.online?'':' · Sin fuente disponible / sin conexión'):'Sin información operativa disponible';
+    const entries=new Map(fallback.map(([id,title])=>[id,title]));
+    (Ops.snapshot?.access??[]).forEach(r=>entries.set(r.target,r.title));
+    list.replaceChildren();
+    [...entries].sort((a,b)=>{
+      const order={closed:0,restricted:1,open:2,unknown:3};return order[Ops.access(a[0]).status]-order[Ops.access(b[0]).status];
+    }).forEach(([target,title])=>{
+      const result=Ops.access(target);
+      if(filter!=='all'&&result.status!==filter)return;
+      const card=Ops.element('article',null,'condition-card');
+      card.append(Ops.element('h3',title));
+      const body=Ops.element('div');Ops.renderAccess(body,target,title);card.append(body);list.append(card);
+    });
+    if(!list.children.length)list.append(Ops.element('p','No hay registros con ese estado confirmado en la última revisión.','conditions-empty'));
   }
-  for (const sector of visible) {
-    const card = document.createElement('article');
-    card.className = 'condition-card';
-    const meta = document.createElement('p'); meta.className = 'eyebrow'; meta.textContent = sector.valley;
-    const title = document.createElement('h3'); title.textContent = sector.name;
-    const status = document.createElement('span'); status.className = 'condition-status'; status.textContent = '○ Sin información verificada';
-    const description = document.createElement('p'); description.textContent = sector.description;
-    const date = document.createElement('small'); date.textContent = 'Última verificación de acceso: pendiente';
-    const link = document.createElement('a'); link.href = sector.url; link.target = '_blank'; link.rel = 'noopener'; link.textContent = sector.source + ' ↗';
-    card.append(meta, title, status, description, date, link); list.append(card);
-  }
-}
-document.querySelectorAll('[data-condition]').forEach(button => button.addEventListener('click', () => {
-  document.querySelectorAll('[data-condition]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
-  renderConditions(button.dataset.condition);
-}));
-renderConditions();
+  document.querySelectorAll('[data-condition]').forEach(button=>button.addEventListener('click',()=>{
+    filter=button.dataset.condition;
+    document.querySelectorAll('[data-condition]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));render();
+  }));
+  Ops.onChange(render);render();
+})();

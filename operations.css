@@ -1,0 +1,63 @@
+/* Functional information hierarchy. Keep the existing editorial design. */
+.op-meta,.op-warn {color:#3e4b47;font-size:.9rem;line-height:1.55}
+.op-warn {border-left:3px solid #9d763b;padding-left:.65rem}
+.op-alert,.op-service-card,.op-previous {border:1px solid #d7e0d8;border-radius:12px;padding:1rem;background:#fff;display:grid;gap:.45rem}
+.op-alert p,.op-service-card p,.op-previous p {margin:0}
+.op-alert a,.op-service-card a {width:fit-content;max-width:100%;overflow-wrap:anywhere}
+.op-level-amarilla {border-left:5px solid #b78600;background:#fff9e7}
+.op-level-roja {border-left:5px solid #a33434;background:#fff1f0}
+.op-level-preventiva {border-left:5px solid #3f7255}
+.op-level-informativa {border-left:5px solid #52728c}
+.op-status {display:inline-flex;width:fit-content;max-width:100%;border-radius:5px;padding:.28rem .55rem;font-size:.88rem;font-weight:700;line-height:1.35;margin:.25rem 0;overflow-wrap:anywhere}
+.op-closed {color:#801d25;background:#fbe9e9}.op-restricted {color:#674a00;background:#fff0bf}.op-open {color:#1c5f43;background:#e6f4eb}.op-unknown {color:#37465a;background:#e9edf2}
+[data-op-alerts] {display:grid;gap:.75rem;margin:1rem 0}
+.op-service-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem}
+.op-alerts-block {margin-top:1.3rem}
+.op-warn a,.op-meta a {font-weight:650}
+.map-key.key-zoit {background:transparent;border:2px dashed #1479a0}
+.condition-card small,.op-service-card small {display:block}
+.condition-card a,.op-service-card a {overflow-wrap:anywhere}
+.op-actions {display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:.5rem}
+@media(max-width:600px){.op-alert,.op-service-card{padding:.8rem}.op-actions>*{max-width:100%}}
+/* Outline plus accessible label; never color an entire locality or polygon as closed. */
+.locality-pin[data-access="closed"] {outline:3px solid #ae263b;outline-offset:2px}
+.locality-pin[data-access="restricted"] {outline:3px dashed #a47400;outline-offset:2px}
+.locality-pin[data-access="open"] {outline:3px solid #28714d;outline-offset:2px}
+
+/* The first thing a visitor should check: a highly legible, responsive overview. */
+.page-home .op-alerts-block {
+  margin-block:clamp(1rem,2.7vw,2rem);
+  padding:clamp(1.1rem,3vw,2rem);
+  border:1px solid #d5dcd2;
+  border-top:5px solid var(--rust,#98451f);
+  background:#fffdf7;
+}
+.page-home .op-alerts-block>.eyebrow {font-size:.82rem;margin:0 0 .45rem;letter-spacing:.13em}
+.page-home .op-alerts-block h2 {font-size:clamp(2.15rem,4.2vw,3.3rem);line-height:1.08;margin:0 0 .8rem}
+[data-op-overview] {display:flex;gap:.75rem;flex-wrap:wrap;align-items:stretch;margin:1rem 0 1.25rem}
+[data-op-overview] .op-meta,[data-op-overview] .op-warn {flex:1 0 100%;margin:.15rem 0;font-size:1rem}
+[data-op-overview] .op-status {
+  flex:1 1 15rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:.75rem;min-width:0;min-height:5rem;margin:0;
+  padding:.85rem 1rem;line-height:1.4;font-size:1.06rem;font-weight:750;
+  border:1px solid #c8d2ca;border-left-width:6px;border-radius:5px;
+  text-decoration:none;overflow-wrap:anywhere;
+}
+[data-op-overview] .op-status::after {content:'→';font-size:1.3rem;font-weight:500;flex-shrink:0}
+[data-op-overview] .op-status:hover {text-decoration:underline;box-shadow:0 2px 8px #172e231c}
+[data-op-overview] .op-level-amarilla {background:#fff2c9;color:#513800;border-color:#d3aa3b}
+[data-op-overview] .op-level-roja,[data-op-overview] .op-closed {background:#fde9e8;color:#801d25;border-color:#c77c7c}
+[data-op-overview] .op-restricted {border-color:#c18f22}
+[data-op-overview] .op-level-preventiva {border-color:#3f7255}
+[data-op-overview] .op-level-informativa {border-color:#52728c}
+.page-home .op-alerts-block .op-warn {padding:.45rem .75rem;background:#f4efe2}
+.page-home .op-alerts-block .op-actions {gap:.85rem 1.15rem}
+.page-home .op-alerts-block .op-actions .button-primary {min-height:52px;font-size:1rem}
+.page-home .op-alerts-block .op-actions>a:not(.button) {font-weight:600}
+@media(max-width:600px){
+  [data-op-overview] .op-status{flex:1 0 100%;font-size:1rem;min-height:4.2rem;padding:.75rem .85rem}
+  .page-home .op-alerts-block .op-actions .button-primary{width:100%}
+}
+/* Keep the keyboard skip link hidden until focused even in scrolled view. */
+.skip-link:not(:focus) {clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}

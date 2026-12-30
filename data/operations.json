@@ -1,0 +1,151 @@
+{
+  "version": 1,
+  "published_at": "2026-12-30T18:13:00-03:00",
+  "access": [
+    {
+      "id": "yeso-parque",
+      "target": "embalse-el-yeso",
+      "title": "Parque El Yeso – Laguna Negra",
+      "scope": "Valle del Yeso · parque y acceso G-455 desde km 21,7",
+      "status": "closed",
+      "summary": "El administrador informa cierre del sector del embalse por restricción del camino.",
+      "impact": "No planificar el ingreso al parque ni interpretar este aviso como cierre del valle completo; consultar autoridad vial para el camino.",
+      "source": {
+        "name": "Asociación Parque Cordillera",
+        "url": "https://asociacionparquecordillera.cl/red-de-parques/parque-natural-embalse-el-yeso/"
+      },
+      "checked_at": "2026-12-30T18:00:00-03:00",
+      "review_by": "2026-12-31T09:00:00-03:00",
+      "effective_from": null,
+      "effective_until": null
+    },
+    {
+      "id": "el-morado-conaf",
+      "target": "monumento-natural-el-morado",
+      "title": "Monumento Natural El Morado",
+      "scope": "Valle del Volcán · recinto CONAF",
+      "status": "closed",
+      "summary": "CONAF informa que no atiende público por daños en el sector de acceso, hasta nuevo aviso.",
+      "impact": "No ingresar al monumento; esta medida no confirma cierre de Baños Morales ni de sus servicios.",
+      "source": {
+        "name": "CONAF",
+        "url": "https://www.conaf.cl/parque_nacionales/monumento-natural-el-morado/"
+      },
+      "checked_at": "2026-12-30T18:00:00-03:00",
+      "review_by": "2026-12-31T09:00:00-03:00",
+      "effective_from": "2026-12-06T00:00:00-03:00",
+      "effective_until": null
+    }
+  ],
+  "alerts": [
+    {
+      "id": "calor-rm-20261228",
+      "title": "Alerta Amarilla por calor intenso",
+      "scope": "Región Metropolitana, incluida San José de Maipo",
+      "level": "amarilla",
+      "lifecycle": "active",
+      "summary": "SENAPRED publicó la alerta regional el 28 de diciembre a las 21:19.",
+      "impact": "Revisar pronóstico y condiciones de cada recinto; evitar actividad intensa en horas de mayor calor. Esta alerta no equivale a un cierre.",
+      "source": {
+        "name": "SENAPRED · Alertas nacionales",
+        "url": "https://senapred.cl/alertas/"
+      },
+      "checked_at": "2026-12-30T18:00:00-03:00",
+      "review_by": "2026-12-31T09:00:00-03:00",
+      "effective_from": "2026-12-28T21:19:00-03:00",
+      "effective_until": null
+    }
+  ],
+  "services": [
+    {
+      "id": "cascada-lodge",
+      "title": "Cascada de las Ánimas · alojamiento",
+      "scope": "San Alfonso",
+      "category": "alojamiento",
+      "summary": "Oferta de alojamiento publicada por el prestador. Confirmar reserva, registro vigente y condiciones de acceso.",
+      "availability": "published",
+      "registration": "listed",
+      "registry_url": "https://serviciosturisticos.sernatur.cl/14348-cascada-de-las-animas-lodge",
+      "source": {
+        "name": "Sitio del prestador",
+        "url": "https://cascadadelasanimas.cl/alojamiento/"
+      },
+      "checked_at": "2026-12-30T18:09:00-03:00",
+      "review_by": "2026-12-31T09:00:00-03:00",
+      "effective_from": null,
+      "effective_until": null
+    },
+    {
+      "id": "cascada-camping",
+      "title": "Cascada de las Ánimas · camping",
+      "scope": "San Alfonso",
+      "category": "alojamiento",
+      "summary": "Camping y picnic publicados por el prestador; consultar disponibilidad y medidas vigentes.",
+      "availability": "published",
+      "registration": "listed",
+      "registry_url": "https://serviciosturisticos.sernatur.cl/14349-cascada-de-las-animas-camping",
+      "source": {
+        "name": "Sitio del prestador",
+        "url": "https://cascadadelasanimas.cl/alojamiento/camping-y-picnic/"
+      },
+      "checked_at": "2026-12-30T18:09:00-03:00",
+      "review_by": "2026-12-31T09:00:00-03:00",
+      "effective_from": null,
+      "effective_until": null
+    },
+    {
+      "id": "casa-bosque",
+      "title": "Casa Bosque · restaurante",
+      "scope": "El Guayacán",
+      "category": "gastronomia",
+      "summary": "Restaurante con información y reservas publicadas; confirmar horario y disponibilidad.",
+      "availability": "published",
+      "registration": "unchecked",
+      "registry_url": null,
+      "source": {
+        "name": "Sitio del prestador",
+        "url": "https://casabosque.cl/restaurante/"
+      },
+      "checked_at": "2026-12-30T18:09:00-03:00",
+      "review_by": "2026-12-31T09:00:00-03:00",
+      "effective_from": null,
+      "effective_until": null
+    },
+    {
+      "id": "museo-san-alfonso",
+      "title": "Museo Estación San Alfonso",
+      "scope": "San Alfonso",
+      "category": "patrimonio",
+      "summary": "Espacio museal comunitario incorporado al Registro de Museos. Confirmar horario de atención y actividades.",
+      "availability": "published",
+      "registration": "not-applicable",
+      "registry_url": null,
+      "source": {
+        "name": "Registro de Museos de Chile",
+        "url": "https://www.registromuseoschile.cl/663/w3-article-130894.html"
+      },
+      "checked_at": "2026-12-30T18:09:00-03:00",
+      "review_by": "2026-12-31T09:00:00-03:00",
+      "effective_from": null,
+      "effective_until": null
+    },
+    {
+      "id": "tren-melocoton",
+      "title": "Tren patrimonial Estación El Melocotón",
+      "scope": "El Melocotón",
+      "category": "patrimonio",
+      "summary": "Hito de memoria ferroviaria. Consultar funcionamiento y visitas con el administrador.",
+      "availability": "published",
+      "registration": "not-applicable",
+      "registry_url": null,
+      "source": {
+        "name": "Visit Santiago",
+        "url": "https://visitsantiago.travel/espacios_culturales/tren-patrimonial-estacion-el-melocoton/"
+      },
+      "checked_at": "2026-12-30T18:09:00-03:00",
+      "review_by": "2026-12-31T09:00:00-03:00",
+      "effective_from": null,
+      "effective_until": null
+    }
+  ]
+}
